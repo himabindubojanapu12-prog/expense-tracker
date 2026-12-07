@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense tracker</title>
+    <script src="https://jquery.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container">
+            <div class="brand">
+                <span class="brand-logo">💰</span>
+                <div>
+                    <h1> Personal Expense Tracker</h1>
+                    <p>Track your expenses and manage your budget effectively.</p>
+                </div>
+            </div>
+        </div>
+
+    </header>
+    <main class="container">
+        <!-- section1:summary of the balance -cards(total balance, total income, total expense) -->
+        <section class="balance-summary">
+            <div class="card total-balance">
+                <h2>Total Balance</h2>
+                <p id="total-balance">$0.00</p>
+            </div>
+            <div class="card total-income">
+                <h2>Total Income</h2>
+                <p id="total-income">$0.00</p>
+            </div>
+            <div class="card total-expenses">
+                <h2>Total Expense</h2>
+                <p id="total-expense">$0.00</p>
+
+            </div>
+        </section>
+        <!-- sections2:expense form(input all the expense name, amount, date and category) -->
+        <section class="expense-form">
+            <h2>Add New Expense</h2>
+            <form id="expense-form" method="post">
+                <div class="form-group">
+                    <label for="expense-name">Expense Name:</label>
+                    <input type="text" id="expense-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="expense-amount">Amount:</label>
+                    <input type="number" id="expense-amount" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expense-category">Category:</label>
+                    <select id="expense-category" required>
+                        <option value="">Select a category</option>
+                        <option value="food">Food</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="others">others</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expense-date">Date:</label>
+                    <input type="date" id="expense-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">Type</label>
+                    <select id="type" name="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="form-group  ">
+                    <label for="description">Description</label>
+                    <input type="text" id="description">
+                </div>
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+        <!-- section3:expense list ->( displaying a list recorded expenses with all the details) -->
+        <section class="expense-list">
+            <div class="expense-list-header">
+                <h2>Expense List</h2>
+                <div class="expense-filters">
+                    <label class="filter-field" for="filter-type">
+                        <span>Type</span>
+                        <select id="filter-type" class="filter-select">
+                            <option value="all">All types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </label>
+                    <label class="filter-field" for="filter-category">
+                        <span>Category</span>
+                        <select id="filter-category" class="filter-select">
+                            <option value="all">All categories</option>
+                            <option value="food">Food</option>
+                            <option value="transportation">Transportation</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="others">Other</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <ul id="expense-items">
+                <!-- Expense items will be dynamically added here -->
+            </ul>
+        </section>
+        
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>Personal Expense Tracker <span aria-hidden="true">·</span> Spend mindfully, save confidently.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
