@@ -2,7 +2,7 @@ Experse Tracker is a simple web application to track all the money an individual
 
 
 App Link :  
-        [visit this app](personal-spends.netlify.app)
+        [visit this app](https://personal-spends.netlify.app)
 
 
 
